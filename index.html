@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Ides de Mars - Règles Complètes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0d1117;
+            min-height: 100vh;
+            padding: 30px;
+            color: #e6edf3;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 20px;
+            border: 2px solid #d4af37;
+        }
+        
+        h1 {
+            font-size: 2.8em;
+            color: #d4af37;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+        
+        .tagline {
+            font-size: 1.2em;
+            color: #8b949e;
+            margin-bottom: 15px;
+        }
+        
+        .player-count {
+            display: inline-block;
+            background: #d4af37;
+            color: #0d1117;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        /* SECTIONS */
+        .section {
+            background: #161b22;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #30363d;
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            color: #d4af37;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #30363d;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-number {
+            background: #d4af37;
+            color: #0d1117;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        /* CONCEPT */
+        .concept-box {
+            background: #21262d;
+            padding: 25px;
+            border-radius: 12px;
+            font-size: 1.1em;
+            border-left: 4px solid #d4af37;
+        }
+        
+        /* ÉQUIPES */
+        .teams-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        .team-box {
+            padding: 25px;
+            border-radius: 12px;
+        }
+        
+        .team-cesariens {
+            background: linear-gradient(135deg, #1a3d2e 0%, #0d261a 100%);
+            border: 2px solid #2ea043;
+        }
+        
+        .team-conjures {
+            background: linear-gradient(135deg, #3d1a1a 0%, #260d0d 100%);
+            border: 2px solid #f85149;
+        }
+        
+        .team-name {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .team-cesariens .team-name {
+            color: #3fb950;
+        }
+        
+        .team-conjures .team-name {
+            color: #f85149;
+        }
+        
+        .team-desc {
+            color: #8b949e;
+            margin-bottom: 15px;
+        }
+        
+        .team-objective {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .team-objective strong {
+            color: #d4af37;
+        }
+        
+        .role-list {
+            list-style: none;
+        }
+        
+        .role-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .role-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .role-name {
+            font-weight: bold;
+            color: #d4af37;
+        }
+        
+        /* CONNAISSANCE */
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .knowledge-card {
+            background: #21262d;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .knowledge-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .knowledge-who {
+            font-weight: bold;
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .knowledge-sees {
+            color: #3fb950;
+            font-weight: bold;
+        }
+        
+        .knowledge-blind {
+            color: #f85149;
+        }
+        
+        /* FLOW */
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .flow-step {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        
+        .flow-number {
+            background: #d4af37;
+            color: #0d1117;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            flex-shrink: 0;
+        }
+        
+        .flow-content {
+            background: #21262d;
+            padding: 20px;
+            border-radius: 12px;
+            flex: 1;
+        }
+        
+        .flow-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+        
+        .flow-desc {
+            color: #8b949e;
+        }
+        
+        .flow-example {
+            background: #0d1117;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-style: italic;
+            border-left: 3px solid #d4af37;
+        }
+        
+        /* CARTES */
+        .cards-display {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+        }
+        
+        .card {
+            width: 140px;
+            height: 190px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .card-proteger {
+            background: linear-gradient(135deg, #238636 0%, #1a7f37 100%);
+            border: 3px solid #3fb950;
+        }
+        
+        .card-trahir {
+            background: linear-gradient(135deg, #da3633 0%, #b62324 100%);
+            border: 3px solid #f85149;
+        }
+        
+        .card-icon {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+        }
+        
+        .card-name {
+            font-size: 1.1em;
+            letter-spacing: 1px;
+        }
+        
+        /* VOTE TYPE */
+        .vote-types {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .vote-type {
+            background: #21262d;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        
+        .vote-type-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .vote-type-revealed .vote-type-title {
+            color: #58a6ff;
+        }
+        
+        .vote-type-hidden .vote-type-title {
+            color: #8957e5;
+        }
+        
+        .vote-type-desc {
+            color: #8b949e;
+            margin-bottom: 15px;
+        }
+        
+        .vote-type-rule {
+            background: #0d1117;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .rule-highlight {
+            color: #3fb950;
+            font-weight: bold;
+        }
+        
+        .rule-warning {
+            color: #f85149;
+            font-weight: bold;
+        }
+        
+        /* RÉSULTAT */
+        .result-boxes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        .result-box {
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .result-safe {
+            background: linear-gradient(135deg, #1a3d2e 0%, #0d261a 100%);
+            border: 2px solid #2ea043;
+        }
+        
+        .result-eliminated {
+            background: linear-gradient(135deg, #3d1a1a 0%, #260d0d 100%);
+            border: 2px solid #f85149;
+        }
+        
+        .result-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .result-condition {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .result-safe .result-condition {
+            color: #3fb950;
+        }
+        
+        .result-eliminated .result-condition {
+            color: #f85149;
+        }
+        
+        .result-desc {
+            color: #8b949e;
+        }
+        
+        /* FIN DE PARTIE */
+        .end-scenarios {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .end-scenario {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            align-items: center;
+        }
+        
+        .end-cesariens {
+            background: linear-gradient(90deg, #1a3d2e 0%, #161b22 100%);
+            border-left: 4px solid #2ea043;
+        }
+        
+        .end-conjures {
+            background: linear-gradient(90deg, #3d1a1a 0%, #161b22 100%);
+            border-left: 4px solid #f85149;
+        }
+        
+        .end-assassinat {
+            background: linear-gradient(90deg, #3d3d1a 0%, #161b22 100%);
+            border-left: 4px solid #d4af37;
+        }
+        
+        .end-icon {
+            font-size: 2.5em;
+        }
+        
+        .end-content {
+            flex: 1;
+        }
+        
+        .end-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        
+        .end-cesariens .end-title {
+            color: #3fb950;
+        }
+        
+        .end-conjures .end-title {
+            color: #f85149;
+        }
+        
+        .end-assassinat .end-title {
+            color: #d4af37;
+        }
+        
+        .end-desc {
+            color: #8b949e;
+        }
+        
+        /* TABLEAU */
+        .players-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .players-table th {
+            background: #21262d;
+            padding: 15px;
+            text-align: center;
+            color: #d4af37;
+            font-weight: bold;
+        }
+        
+        .players-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #30363d;
+        }
+        
+        .players-table tr:hover td {
+            background: #21262d;
+        }
+        
+        /* EXEMPLE */
+        .example-box {
+            background: #21262d;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        
+        .example-title {
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .example-step {
+            padding: 10px 0;
+            border-bottom: 1px solid #30363d;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .example-step:last-child {
+            border-bottom: none;
+        }
+        
+        .example-num {
+            background: #30363d;
+            color: #d4af37;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            flex-shrink: 0;
+        }
+        
+        /* ALERTE MANQUANT */
+        .missing-rule {
+            background: linear-gradient(135deg, #3d2a1a 0%, #261a0d 100%);
+            border: 2px solid #d29922;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .missing-title {
+            color: #d29922;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .missing-desc {
+            color: #e6edf3;
+            font-size: 1.05em;
+            line-height: 1.7;
+        }
+        
+        .missing-desc p {
+            margin-bottom: 15px;
+        }
+        
+        .missing-question {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #d29922;
+        }
+        
+        .missing-question strong {
+            color: #d29922;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .teams-container,
+            .knowledge-grid,
+            .vote-types,
+            .result-boxes {
+                grid-template-columns: 1fr;
+            }
+            
+            .cards-display {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .flow-step {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- HEADER -->
+        <div class="header">
+            <h1>🏛️ LES IDES DE MARS</h1>
+            <p class="tagline">Un jeu de déduction sociale — Rome, 44 avant J.-C.</p>
+            <span class="player-count">5 à 10 joueurs • 15-30 min</span>
+        </div>
+        
+        <!-- 1. CONCEPT -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-number">1</span>
+                C'EST QUOI CE JEU ?
+            </h2>
+            <div class="concept-box">
+                <p><strong>Jules César</strong> dirige Rome. Mais des <strong>Conjurés</strong> complotent pour l'assassiner.</p>
+                <br>
+                <p>Les joueurs sont divisés en <strong>2 équipes secrètes</strong>. Personne ne sait qui est dans quelle équipe (sauf exceptions). Chaque tour, un joueur est <strong>jugé</strong> et peut être <strong>éliminé</strong> si assez de joueurs votent contre lui.</p>
+                <br>
+                <p><strong>Le problème :</strong> Si les gentils éliminent César par erreur, ils perdent !</p>
+            </div>
+        </div>
+        
+        <!-- 2. LES ÉQUIPES -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-number">2</span>
+                LES 2 ÉQUIPES
+            </h2>
+            <div class="teams-container">
+                <div class="team-box team-cesariens">
+                    <div class="team-name">🏛️ CÉSARIENS (gentils)</div>
+                    <div class="team-desc">Ils veulent protéger César et éliminer les traîtres.</div>
+                    <div class="team-objective">
+                        <strong>🎯 Pour gagner :</strong> Éliminer les 2 Conjurés
+                    </div>
+                    <ul class="role-list">
+                        <li><span class="role-name">👑 CÉSAR</span> — Connaît les Conjurés, mais doit rester caché</li>
+                        <li><span class="role-name">🏛️ SÉNATEURS</span> — Ne savent rien, doivent deviner</li>
+                    </ul>
+                </div>
+                
+                <div class="team-box team-conjures">
+                    <div class="team-name">🗡️ CONJURÉS (méchants)</div>
+                    <div class="team-desc">Ils veulent assassiner César.</div>
+                    <div class="team-objective">
+                        <strong>🎯 Pour gagner :</strong> Éliminer César OU l'assassiner à la fin
+                    </div>
+                    <ul class="role-list">
+                        <li><span class="role-name">🗡️ BRUTUS</span> — Peut tenter l'assassinat final</li>
+                        <li><span class="role-name">🔪 CONJURÉS</span> — Connaissent leurs alliés</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 3. QUI SAIT QUOI -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-number">3</span>
+                QUI SAIT QUOI ? (très important)
+            </h2>
+            <div class="knowledge-grid">
+                <div class="knowledge-card">
+                    <div class="knowledge-icon">👑</div>
+                    <div class="knowledge-who">CÉSAR</div>
+                    <div class="knowledge-sees">✓ Voit les Conjurés</div>
+                    <p style="color: #8b949e; font-size: 0.9em; margin-top: 10px;">Il sait qui sont les méchants</p>
+                </div>
+                <div class="knowledge-card">
+                    <div class="knowledge-icon">🗡️</div>
+                    <div class="knowledge-who">CONJURÉS</div>
+                    <div class="knowledge-sees">✓ Se voient entre eux</div>
+                    <p style="color: #8b949e; font-size: 0.9em; margin-top: 10px;">Ils savent qui est dans leur équipe</p>
+                </div>
+                <div class="knowledge-card">
+                    <div class="knowledge-icon">🏛️</div>
+                    <div class="knowledge-who">SÉNATEURS</div>
+                    <div class="knowledge-blind">✗ Ne voient RIEN</div>
+                    <p style="color: #8b949e; font-size: 0.9em; margin-top: 10px;">Ils doivent tout deviner</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 4. PHASE DE NUIT -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-number">4</span>
+                PHASE DE NUIT (avant de jouer)
+            </h2>
+            
+            <p style="color: #8b949e; margin-bottom: 25px;">Comme au Loup-Garou, une phase de nuit permet aux joueurs de découvrir leurs alliés/ennemis <strong>sans que les autres ne sachent qui a ouvert les yeux</strong>.</p>
+            
+            <div class="flow-container">
+                <div class="flow-step">
+                    <div class="flow-number">1</div>
+                    <div class="flow-content">
+                        <div class="flow-title">😴 TOUT LE MONDE FERME LES YEUX</div>
+                        <div class="flow-desc">
+                            Le maître du jeu dit : <em>"Tout le monde ferme les yeux et baisse la tête."</em>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="flow-number">2</div>
+                    <div class="flow-content">
+                        <div class="flow-title">🗡️ LES CONJURÉS SE RECONNAISSENT</div>
+                        <div class="flow-desc">
+                            <em>"Les Conjurés ouvrent les yeux et se reconnaissent."</em><br><br>
+                            Les Conjurés voient qui sont leurs alliés. Ils se regardent en silence.
+                        </div>
+                        <div class="flow-example">
+                            → Les Conjurés savent maintenant qui est dans leur équipe.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="flow-number">3</div>
+                    <div class="flow-content">
+                        <div class="flow-title">😴 LES CONJURÉS FERMENT LES YEUX</div>
+                        <div class="flow-desc">
+                            <em>"Les Conjurés ferment les yeux."</em>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="flow-number">4</div>
+                    <div class="flow-content">
+                        <div class="flow-title">👑 CÉSAR VOIT LES CONJURÉS</div>
+                        <div class="flow-desc">
+                            <em>"César ouvre les yeux. Conjurés, levez la main."</em><br><br>
+                            César voit les mains levées — il sait qui sont les méchants.
+                        </div>
+                        <div class="flow-example">
+                            → César connaît maintenant l'identité des Conjurés.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="flow-number">5</div>
+                    <div class="flow-content">
+                        <div class="flow-title">😴 TOUT LE MONDE BAISSE LES MAINS</div>
+                        <div class="flow-desc">
+                            <em>"Conjurés, baissez la main. César, ferme les yeux."</em>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="flow-number">6</div>
+                    <div class="flow-content">
+                        <div class="flow-title">👀 TOUT LE MONDE OUVRE LES YEUX</div>
+                        <div class="flow-desc">
+                            <em>"Tout le monde peut ouvrir les yeux. La partie commence !"</em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="example-box" style="margin-top: 25px; border-left: 4px solid #f85149;">
+                <div class="example-title">⚠️ IMPORTANT</div>
+                <p style="color: #8b949e;">Les <strong>Conjurés ne savent PAS qui est César</strong> — ils avaient les yeux fermés quand il a regardé. C'est tout l'enjeu : ils doivent le trouver pendant la partie !</p>
+            </div>
+        </div>
+        
+        <!-- 5. DÉROULEMENT -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-number">5</span>
+                DÉROULEMENT D'UN TOUR
+            </h2>
+            <div class="flow-container">
+                <div class="flow-step">
+                    <div class="flow-number">1</div>
+                    <div class="flow-content">
+                        <div class="flow-title">🎯 UN JOUEUR EST JUGÉ</div>
+                        <div class="flow-desc">
+                            On suit l'ordre du tour de table. Le joueur désigné est "jugé" ce tour — les autres vont voter pour décider s'il reste ou s'il est éliminé.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="flow-number">2</div>
+                    <div class="flow-content">
+                        <div class="flow-title">💬 DISCUSSION : QUI VOTE COMMENT ?</div>
+                        <div class="flow-desc">
+                            Avant de voter, les joueurs discutent : <strong>"Qui veut voter caché ? Qui veut révéler son vote ?"</strong>
+                        </div>
+                        <div class="flow-example">
+                            Exemple : "Moi je vote caché ce tour." — "Moi je révèle, j'ai rien à cacher."
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="flow-number">3</div>
+                    <div class="flow-content">
+                        <div class="flow-title">🗳️ VOTE : PROTÉGER ou TRAHIR</div>
+                        <div class="flow-desc">
+                            Chaque joueur (sauf le jugé) choisit une carte :<br>
+                            • <strong style="color: #3fb950;">PROTÉGER</strong> = Je défends ce joueur<br>
+                            • <strong style="color: #f85149;">TRAHIR</strong> = Je veux l'éliminer
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="flow-number">4</div>
+                    <div class="flow-content">
+                        <div class="flow-title">📊 RÉSULTAT : ON COMPTE LES TRAHIR</div>
+                        <div class="flow-desc">
+                            On révèle le total (pas QUI a voté quoi) :<br>
+                            • <strong style="color: #3fb950;">0-1 TRAHIR</strong> → Le joueur est SAUF<br>
+                            • <strong style="color: #f85149;">2+ TRAHIR</strong> → Le joueur est ÉLIMINÉ
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 6. LES CARTES DE VOTE -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-number">6</span>
+                LES CARTES DE VOTE
+            </h2>
+            
+            <div class="cards-display">
+                <div class="card card-proteger">
+                    <div class="card-icon">🛡️</div>
+                    <div class="card-name">PROTÉGER</div>
+                </div>
+                <div class="card card-trahir">
+                    <div class="card-icon">🗡️</div>
+                    <div class="card-name">TRAHIR</div>
+                </div>
+            </div>
+            
+            <p style="text-align: center; color: #8b949e; margin-bottom: 25px;">
+                Chaque joueur a <strong style="color: #d4af37;">1 SEULE carte TRAHIR</strong> pour toute la partie !
+            </p>
+            
+            <div class="vote-types">
+                <div class="vote-type vote-type-revealed">
+                    <div class="vote-type-title">🔓 VOTE RÉVÉLÉ</div>
+                    <div class="vote-type-desc">Tu montres ta carte à tout le monde.</div>
+                    <div class="vote-type-rule">
+                        <p>Si tu révèles <strong>TRAHIR</strong> :</p>
+                        <p class="rule-highlight">→ Tu RÉCUPÈRES toujours ta carte</p>
+                        <p style="color: #8b949e; font-size: 0.9em; margin-top: 10px;">⚠️ Mais tout le monde sait que tu as voté contre ce joueur</p>
+                    </div>
+                </div>
+                
+                <div class="vote-type vote-type-hidden">
+                    <div class="vote-type-title">🔒 VOTE CACHÉ</div>
+                    <div class="vote-type-desc">Personne ne voit ce que tu as voté.</div>
+                    <div class="vote-type-rule">
+                        <p>Si tu joues <strong>TRAHIR caché</strong> :</p>
+                        <p><span class="rule-highlight">→ 0-1 Trahir total : tu RÉCUPÈRES</span></p>
+                        <p><span class="rule-warning">→ 2+ Trahir total : tu PERDS ta carte</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 7. RÉSULTAT DU VOTE -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-number">7</span>
+                RÉSULTAT DU VOTE
+            </h2>
+            
+            <div class="result-boxes">
+                <div class="result-box result-safe">
+                    <div class="result-icon">✅</div>
+                    <div class="result-condition">0-1 TRAHIR</div>
+                    <div class="result-desc">
+                        Le joueur est <strong>SAUF</strong>.<br>
+                        Toutes les cartes TRAHIR sont récupérées.
+                    </div>
+                </div>
+                
+                <div class="result-box result-eliminated">
+                    <div class="result-icon">💀</div>
+                    <div class="result-condition">2+ TRAHIR</div>
+                    <div class="result-desc">
+                        Le joueur est <strong>ÉLIMINÉ</strong>.<br>
+                        Les TRAHIR cachés sont perdus.<br>
+                        Les TRAHIR révélés sont récupérés.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="example-box">
+                <div class="example-title">📝 EXEMPLE CONCRET (6 joueurs)</div>
+                <div class="example-step">
+                    <span class="example-num">1</span>
+                    <span>C'est le tour de <strong>Marie</strong> d'être jugée.</span>
+                </div>
+                <div class="example-step">
+                    <span class="example-num">2</span>
+                    <span>Discussion : Paul et Léa disent "je vote caché", les autres révèlent.</span>
+                </div>
+                <div class="example-step">
+                    <span class="example-num">3</span>
+                    <span>Votes : 3 révèlent PROTÉGER. 2 votent caché.</span>
+                </div>
+                <div class="example-step">
+                    <span class="example-num">4</span>
+                    <span>Résultat : "Il y a <strong>1 TRAHIR</strong> au total."</span>
+                </div>
+                <div class="example-step">
+                    <span class="example-num">5</span>
+                    <span>→ Marie est <strong style="color: #3fb950;">SAUVE</strong>. Le TRAHIR caché est récupéré.</span>
+                </div>
+                <div class="example-step">
+                    <span class="example-num">💡</span>
+                    <span>Info déduite : Le TRAHIR vient de Paul OU Léa (les 2 cachés). Mais lequel ?</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 8. FIN DE PARTIE -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-number">8</span>
+                FIN DE PARTIE
+            </h2>
+            
+            <div class="end-scenarios">
+                <div class="end-scenario end-cesariens">
+                    <div class="end-icon">🏛️</div>
+                    <div class="end-content">
+                        <div class="end-title">CÉSARIENS GAGNENT</div>
+                        <div class="end-desc">Les <strong>2 Conjurés</strong> ont été éliminés.</div>
+                    </div>
+                </div>
+                
+                <div class="end-scenario end-conjures">
+                    <div class="end-icon">🗡️</div>
+                    <div class="end-content">
+                        <div class="end-title">CONJURÉS GAGNENT</div>
+                        <div class="end-desc"><strong>César</strong> a été éliminé par vote.</div>
+                    </div>
+                </div>
+                
+                <div class="end-scenario end-assassinat">
+                    <div class="end-icon">🎭</div>
+                    <div class="end-content">
+                        <div class="end-title">ASSASSINAT FINAL</div>
+                        <div class="end-desc">
+                            Si plus personne n'a de carte TRAHIR cachée disponible :<br>
+                            → Un <strong>Conjuré vivant</strong> désigne un joueur.<br>
+                            → Si c'est César : <strong style="color: #f85149;">Conjurés gagnent</strong><br>
+                            → Sinon : <strong style="color: #3fb950;">Césariens gagnent</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 9. NOMBRE DE JOUEURS -->
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-number">9</span>
+                RÉPARTITION DES RÔLES
+            </h2>
+            
+            <table class="players-table">
+                <tr>
+                    <th>Joueurs</th>
+                    <th>🏛️ Césariens</th>
+                    <th>🗡️ Conjurés</th>
+                </tr>
+                <tr>
+                    <td><strong>5</strong></td>
+                    <td>3 (dont César)</td>
+                    <td>2 (dont Brutus)</td>
+                </tr>
+                <tr>
+                    <td><strong>6</strong></td>
+                    <td>4 (dont César)</td>
+                    <td>2 (dont Brutus)</td>
+                </tr>
+                <tr>
+                    <td><strong>7</strong></td>
+                    <td>4 (dont César)</td>
+                    <td>3 (dont Brutus)</td>
+                </tr>
+                <tr>
+                    <td><strong>8</strong></td>
+                    <td>5 (dont César)</td>
+                    <td>3 (dont Brutus)</td>
+                </tr>
+                <tr>
+                    <td><strong>9</strong></td>
+                    <td>5 (dont César)</td>
+                    <td>4 (dont Brutus)</td>
+                </tr>
+                <tr>
+                    <td><strong>10</strong></td>
+                    <td>6 (dont César)</td>
+                    <td>4 (dont Brutus)</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- ALERTE : RÈGLE MANQUANTE -->
+        <div class="missing-rule">
+            <div class="missing-title">⚠️ RÈGLE MANQUANTE — À DÉVELOPPER</div>
+            <div class="missing-desc">
+                <p>Le jeu fonctionne, mais il manque <strong>une mécanique</strong> pour donner aux joueurs des <strong>indices concrets</strong> sur lesquels baser leurs votes.</p>
+                
+                <p>Actuellement :</p>
+                <p>• Les <strong>Césariens</strong> n'ont pas d'info pour savoir qui sont les Conjurés (à part César)</p>
+                <p>• Les <strong>Conjurés</strong> n'ont pas d'info pour identifier César</p>
+                <p>• Les votes révélés donnent des indices sociaux, mais pas de <strong>preuves logiques</strong></p>
+                
+                <div class="missing-question">
+                    <strong>❓ Question à résoudre :</strong><br><br>
+                    Quelle mécanique peut créer des <strong>indices partiels</strong> (comme les quêtes dans Avalon) pour que les joueurs puissent <strong>déduire logiquement</strong> qui est qui, au lieu de voter au hasard ou au feeling ?
+                    <br><br>
+                    <em>Exemples de pistes : événements, cartes spéciales, pouvoir du Consul, révélations partielles après X tours...</em>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</body>
+</html>
